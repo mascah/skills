@@ -60,6 +60,11 @@ class DistributionValidation(unittest.TestCase):
         path.write_text(path.read_text().replace("name: shaping", "name: [shaping]"))
         self.assert_rejected("frontmatter")
 
+    def test_long_hermes_manifest_line_rejected(self):
+        path = self.root / "plugin.yaml"
+        path.write_text(path.read_text().replace("teams", "teams" + " x" * 40))
+        self.assert_rejected("80 columns")
+
     def test_version_drift_rejected(self):
         self.edit_json(".codex-plugin/plugin.json",
                        lambda d: d.update(version="9.0.0"))
