@@ -133,8 +133,12 @@ def validate(root, standalone=False):
         version = (root / ".github/version.txt").read_text().strip()
         if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?", version):
             fail("invalid version.txt")
+        hermes = (root / "plugin.yaml").read_text()
+        # Release Please re-serializes this file and folds lines over 80 columns.
+        if any(len(line) > 80 for line in hermes.splitlines()):
+            fail("plugin.yaml: keep each line within 80 columns")
         manifests = [load(".claude-plugin/plugin.json"), load(".codex-plugin/plugin.json"),
-                     scalars((root / "plugin.yaml").read_text())]
+                     scalars(hermes)]
         for manifest in manifests:
             if not isinstance(manifest, dict):
                 raise ValueError("plugin manifest must be an object")
