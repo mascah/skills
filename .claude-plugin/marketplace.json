@@ -9,7 +9,7 @@
     {
       "name": "mascah-skills",
       "source": "./",
-      "description": "Personal engineering skills: discover, shape, specify and implement with proportionate verification.",
+      "description": "Engineering skills for solo developers and teams, adaptable to each project's tools, reviews and release workflow.",
       "category": "engineering",
       "keywords": [
         "knowledge",

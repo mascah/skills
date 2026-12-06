@@ -1,17 +1,17 @@
 {
   "name": "mascah-skills",
   "version": "0.1.0",
-  "description": "Personal engineering skills: discover, shape, specify and implement with proportionate verification.",
+  "description": "Engineering skills for solo developers and teams, adaptable to each project's tools, reviews and release workflow.",
   "author": {
     "name": "Mike Ascah"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "mascah-skills",
-    "shortDescription": "Personal engineering skills",
+    "shortDescription": "Engineering workflows for individuals and teams",
     "developerName": "Mike Ascah",
     "category": "Developer Tools",
-    "longDescription": "Personal engineering skills: discover, shape, specify and implement with proportionate verification.",
+    "longDescription": "Engineering skills for solo developers and teams, adaptable to each project's tools, reviews and release workflow.",
     "defaultPrompt": [
       "Shape this idea into a useful change.",
       "Implement the selected request or local specification."

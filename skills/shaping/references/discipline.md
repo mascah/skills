@@ -1,9 +1,14 @@
 # Common discipline
 
-Read project instructions and existing workflow preferences. Adopt existing paths,
-terminology and decisions; infer missing conventions when sufficient. Plain Markdown
-suffices for workflow documents: no required IDs, frontmatter or scaffold. Create only
-useful files, preserving other sessions' edits and unrelated user instructions.
+Read the agent instructions for the affected paths and follow their pointers to
+the project's workflow. Apply the checks, evidence requirements, review owners
+and release rules that cover this change. If work spans teams, apply each
+team's rules to its part. Follow linked company policies where applicable.
+A personal preference can select among permitted options. Ask the owner about
+a conflict only when it affects the requested action. Adopt existing paths,
+terminology and decisions, and infer routine conventions from the project.
+Use plain Markdown for workflow documents. Create files when they serve the work
+and preserve other sessions' edits and unrelated user instructions.
 For writes, inspect branch/dirty state, existing worktrees and relevant project
 check commands. Obey the project's isolation and commit rules. Stage only owned changes; tracker references must be real and are optional.
 
