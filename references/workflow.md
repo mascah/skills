@@ -4,12 +4,12 @@ This is the canonical entry point for the suite's current workflow. It explains
 how the activities fit together and links to the owners of their reusable rules.
 Skills own their activity-specific procedures; the references below own shared
 obligations. Generated per-skill copies are distribution artifacts, not separately
-editable policies. The historical refactor specifications record why the system
-changed; this guide and its linked owners describe the maintained workflow.
+editable policies. The [decision records](../docs/adr/) explain why the system works
+this way; this guide and its linked owners describe the maintained workflow.
 
 ## Daily entry points
 
-Select spec, plan, build, test, review or ship by the result you want. See the [phase overview](../README.md#start-here) and [walkthroughs](../docs/lifecycle-walkthroughs.md). The [milestone owner](milestone.md) can compose phases through the requested destination. Direct specialist invocation remains available.
+Select spec, plan, build, test, review or ship by the result you want. See the [phase overview](../docs/phases.md) and [walkthroughs](../docs/walkthroughs/index.md). The [milestone owner](milestone.md) can compose phases through the requested destination. Direct specialist invocation remains available.
 
 ## Activities and routes
 

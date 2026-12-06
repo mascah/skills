@@ -14,6 +14,13 @@ This independently maintained suite adapts ideas from the projects below and run
   selective brainstorming, planning, worktree, test and truthful verification
   disciplines. This suite does not require its approval gates, model policy or
   controller/worker fan-out.
+- [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills),
+  inspected at `57d90c8b288b6d87787e6451f24af6e095ef4488`: the six lifecycle
+  phase names and scenario-based tutorials. Ideas from
+  [Project Architect](https://github.com/Druthulu/ProjectArchitect) (one
+  counterpart per milestone) and [Polyagent](https://github.com/ohmgh/polyagent)
+  (qualifying delegation mechanisms) shaped milestone ownership. No source text
+  was copied; see [the lifecycle decision](docs/adr/lifecycle-phases-and-milestone-owner.md).
 - Repository history at `045a78f`: retained the shared-index isolation rationale
   in [an ADR](docs/adr/isolated-writing-sessions.md), scope/mandate boundaries in
   [workflow](references/workflow.md), and trustworthy completion, integrated

@@ -94,13 +94,16 @@ def validate(root, standalone=False):
 
     # Validate local Markdown links across distribution docs, including anchors.
     for path in root.rglob("*.md"):
-        if any(part in {".git", ".claude", ".venv", "__pycache__"} for part in path.relative_to(root).parts):
+        if any(part in {".git", ".claude", ".venv", "__pycache__", ".archive", "site"}
+               for part in path.relative_to(root).parts):
             continue
         text = path.read_text()
         if path.relative_to(root).parts[0] != "docs" and re.search(r"docs/work/<(?!yymmdd>-)", text):
             fail(f"{path.relative_to(root)}: undated work folder default")
-        targets = re.findall(r"\]\(([^)]+)\)", text)
-        targets += re.findall(r"^\[[^\]]+\]:\s*(\S+)", text, re.M)
+        # Links inside fenced code are examples, not links.
+        prose = re.sub(r"^([ \t]*)(`{3,}|~{3,}).*?^\1\2[ \t]*$", "", text, flags=re.M | re.S)
+        targets = re.findall(r"\]\(([^)]+)\)", prose)
+        targets += re.findall(r"^\[[^\]]+\]:\s*(\S+)", prose, re.M)
         for raw in targets:
             target = raw.strip()
             if target.startswith("<"):
@@ -109,6 +112,10 @@ def validate(root, standalone=False):
                 target = target.split(' "', 1)[0]
             url = urlsplit(target)
             if url.scheme in {"https", "http", "mailto"}:
+                # The site publishes only docs/, so pages reach repository files by URL.
+                own = re.fullmatch(r"/mascah/skills/(?:blob|tree)/main/(.+)", url.path)
+                if not standalone and url.netloc == "github.com" and own and not (root / unquote(own[1])).exists():
+                    fail(f"{path.relative_to(root)}: missing repository file: {target}")
                 continue
             resolved = (path.parent / unquote(url.path)).resolve() if url.path else path
             boundary = root
