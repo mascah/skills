@@ -6,6 +6,21 @@ are independently invocable; setup, specs, plans, tickets and delegation are
 optional when the work does not need them. Each skill works independently of
 upstream plugins.
 
+## Start here
+
+| Phase | Ask the agent | Result |
+| --- | --- | --- |
+| Define · `spec` | What should this do for the user? | Acceptance examples and a spec when useful |
+| Plan · `plan` | How should we deliver this change? | Ordered work and a checkable milestone |
+| Build · `build` | Build this feature or fix this bug. | A verified candidate you can try |
+| Verify · `test` | Does this revision meet the milestone? | Reproducible observations and gaps |
+| Review · `review` | Challenge this spec, plan or PR. | Findings, reviewer coverage and a recommendation |
+| Ship · `ship` | Is this ready? Open the PR, merge or deploy when authorized. | Readiness or a confirmed action at the named destination |
+
+Enter at any phase. For a whole outcome, tell one agent the milestone and where to stop. It owns coordination, evidence and the conversation. A teammate or scheduled job can invoke a single phase with the same meaning. Select the skill in your harness or ask for it by name.
+
+[Try the greenfield, brownfield and scheduled-review walkthroughs](docs/lifecycle-walkthroughs.md).
+
 ## Install
 
 Each published skill folder contains its supporting references and works alone.
@@ -53,6 +68,8 @@ Invoke skills using the harness's skill picker or namespaced skill command.
 For example in Claude Code, `/mascah-skills:shaping`; in Hermes,
 `skill_view("mascah-skills:shaping")`. In Codex, select the installed skill or
 request it by name. No global hook runs this entire workflow.
+
+The specialist skills below are also directly callable.
 
 | Skill | Use |
 | --- | --- |
