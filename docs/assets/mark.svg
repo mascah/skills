@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="mascah-skills">
+  <rect width="32" height="32" rx="8" fill="#14463f"/>
+  <path d="M8 22c3-8 5-12 8-12s5 4 8 12" fill="none" stroke="#f4c86a" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="8" cy="22" r="2.6" fill="#fdf8ee"/>
+  <circle cx="16" cy="10" r="2.6" fill="#fdf8ee"/>
+  <circle cx="24" cy="22" r="2.6" fill="#fdf8ee"/>
+</svg>

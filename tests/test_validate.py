@@ -16,7 +16,7 @@ class DistributionValidation(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "plugin"
         shutil.copytree(SOURCE, self.root, ignore=shutil.ignore_patterns(
-            ".git", ".claude", ".venv", "__pycache__", ".pytest_cache"))
+            ".git", ".claude", ".venv", "__pycache__", ".pytest_cache", ".archive", "site"))
 
     def run_validator(self):
         script = self.root / "scripts/validate.py"
@@ -103,6 +103,12 @@ class DistributionValidation(unittest.TestCase):
         path = self.root / "skills/shaping/SKILL.md"
         path.write_text(path.read_text() + "\n[missing](references/discipline.md#absent)\n")
         self.assert_rejected("anchor")
+
+    def test_docs_link_to_missing_repository_file_rejected(self):
+        path = self.root / "docs/maintain.md"
+        path.write_text(path.read_text() +
+                        "\n[gone](https://github.com/mascah/skills/blob/main/references/absent.md)\n")
+        self.assert_rejected("missing repository file")
 
     def test_escape_from_package_rejected(self):
         path = self.root / "skills/shaping/SKILL.md"
