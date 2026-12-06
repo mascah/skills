@@ -306,3 +306,26 @@ Static checks: `python3 scripts/validate.py` reported 15 skills/zero errors and
 rejects an undated work-folder default; `python3 -m unittest discover
 -s tests` passed 22 checks; `python3 __init__.py` registered 15 skills;
 `git diff --check` passed. Fixtures lived in the session scratchpad, uncommitted.
+
+## Lifecycle exercise, 2026-12-06
+
+Suite base 980defa, with the six lifecycle entries in the design/lifecycle-skills worktree. Two fresh Codex contexts received explicit phase requests in local Git fixtures. They exercised the skill instructions. The final Graft-specific invocation reference received structural checks only.
+
+- Spec, plan and build produced a local Python to-do CLI, a spec with one inline Delivery increment and a test. The same agent owned all three phases. Its test used five separate processes, checking the initial empty list, two successful additions, rejection of an incomplete command and the order after restart. The test and staged diff check passed. Fixture tree 620762360bcb2a32dbf1fde7f0fc97b5c1306361.
+- Test, review and ship exercised fixture commit 899a6b38ccec9b5fe4f439383c108f0b35eb5fc2. The verification-only run exposed a mixed-case normalization failure in one of two tests and left HEAD and status unchanged. The reviewer identified that retrying one completion produced two alerts and reported that the required Antigravity review was missing. Ship reported blocked given the failing check and incomplete review. The fixture had no remote or release destination.
+- Python 3.13.12 validated 21 standalone skills and registered all 21 locally. All 22 unit tests passed. Natural-language activation, installed host commands, real cross-harness execution, scheduler reattachment, phone notifications and live releases remain unexercised.
+
+## Team customization exercise, 2026-12-06
+
+A fresh Codex agent ran setup twice and assessed a payments candidate in a
+temporary repository with separate payments and documentation team instructions.
+Setup preserved the existing writing guidance, added one root pointer and linked
+both teams' instructions from the shared workflow. The four instruction and
+workflow file hashes were identical after the second pass.
+
+For fixture revision `7fb069ccc97750755af5ddeb67bbd6edb5c8fa9e`, the agent ran
+the payments team's local check (one test passed) and identified the outstanding
+CI evidence in the change record. It respected the team's release-owner policy
+when the caller expressed a personal preference for direct deployment.
+The fixture exercised local instruction discovery and readiness assessment.
+No external CI, tracker or deployment was involved.

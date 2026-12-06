@@ -1,6 +1,6 @@
 ---
 name: setup-mascah-skills
-description: Use when configuring or updating a project's paths, tracker labels, and execution preferences for mascah-skills.
+description: Use when configuring or updating a solo or team project's workflow, including checks, review responsibilities and release policy for mascah-skills.
 ---
 
 # Adopt the project
@@ -15,7 +15,12 @@ Setup is optional. Discover existing conventions and read
    `docs/agents/workflow.md`. Include specs/discovery/optional plans, domain docs,
    tracker (GitHub repository, local-only, or existing other convention), label
    mapping if applicable, project checks, isolation/commit rules and caller
-   executor policy. Record only operational preferences that are actually known;
+   executor policy. Where applicable, identify who reviews which changes, approved
+   providers, required evidence and where it belongs, and who can authorize release.
+   Link the owning team's maintained CI configuration, policy or runbook. Record
+   the scope of any team-specific rule (for example, a service path or change type).
+   Preserve existing scoped instructions and keep shared defaults at project level.
+   Record only operational preferences that are actually known;
    no credentials, model routing invented by the skill, or required empty files.
    Infer existing locations first; otherwise use docs/work/<yymmdd>-<effort>/ for
    work (folder dated at creation), GLOSSARY.md for terms and docs/adr/ for

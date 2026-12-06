@@ -3,6 +3,7 @@ from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parent / "skills"
 EXPECTED_SKILLS = {
+    "spec", "plan", "build", "test", "review", "ship",
     "setup-mascah-skills", "shaping", "domain-modeling", "to-spec",
     "implement", "tdd", "code-review", "codebase-design",
     "to-tickets", "triage", "implement-spec",

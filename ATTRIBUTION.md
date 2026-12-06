@@ -1,7 +1,6 @@
 # Attribution and retained rationale
 
-This is an independently maintained personal suite, not an upstream plugin
-fork or a runtime dependency on either source.
+This independently maintained suite adapts ideas from the projects below and runs without upstream plugins.
 
 - [Matt Pocock skills](https://github.com/mattpocock/skills), inspected at
   `4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d`: adapted ideas from setup,

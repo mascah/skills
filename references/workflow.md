@@ -7,6 +7,10 @@ obligations. Generated per-skill copies are distribution artifacts, not separate
 editable policies. The historical refactor specifications record why the system
 changed; this guide and its linked owners describe the maintained workflow.
 
+## Daily entry points
+
+Select spec, plan, build, test, review or ship by the result you want. See the [phase overview](../README.md#start-here) and [walkthroughs](../docs/lifecycle-walkthroughs.md). The [milestone owner](milestone.md) can compose phases through the requested destination. Direct specialist invocation remains available.
+
 ## Activities and routes
 
 | Activity | Question | Possible result | Procedure owner |

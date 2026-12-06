@@ -1,10 +1,47 @@
 # mascah-skills
 
-A personal engineering skill suite for hobby projects. Shape useful changes,
-keep durable intent in git, and implement with meaningful verification. Skills
-are independently invocable; setup, specs, plans, tickets and delegation are
-optional when the work does not need them. Each skill works independently of
-upstream plugins.
+Engineering skills for solo developers and teams working with coding agents.
+Use one phase for a quick fix or take a feature from spec through release.
+Each repository can adapt the workflow to its stack, team responsibilities
+and company policies. The skills work independently and setup is optional.
+
+## Start here
+
+| Phase | Ask the agent | Result |
+| --- | --- | --- |
+| Define · `spec` | What should this do for the user? | Acceptance examples and a spec when useful |
+| Plan · `plan` | How should we deliver this change? | Ordered work and a checkable milestone |
+| Build · `build` | Build this feature or fix this bug. | A verified candidate you can try |
+| Verify · `test` | Does this revision meet the milestone? | Reproducible observations and gaps |
+| Review · `review` | Challenge this spec, plan or PR. | Findings, reviewer coverage and a recommendation |
+| Ship · `ship` | Is this ready? Open the PR, merge or deploy when authorized. | Readiness or a confirmed action at the named destination |
+
+Enter at any phase. For a whole outcome, tell one agent the milestone and where to stop. It owns coordination, evidence and the conversation. A teammate or scheduled job can invoke a single phase with the same meaning. Select the skill in your harness or ask for it by name.
+
+[Try the greenfield, brownfield and scheduled-review walkthroughs](docs/lifecycle-walkthroughs.md).
+
+## Adapt the workflow to your project
+
+Start with one real change and agree on how the agent can tell it
+works, who needs to review it, and how far the agent may take it. For example,
+two projects might handle the same “build and verify this feature” request differently.
+
+| Decision | Solo CLI project | Team maintaining a payments service |
+| --- | --- | --- |
+| Scope | Keep acceptance examples with the code. | Use the team's Jira issue and link its design decision when applicable. |
+| Verification | Run the CLI in a temporary directory and try the result locally. | Run the service's contract tests and attach the CI result to the change record. |
+| Review | Ask for a second model when a design decision warrants it. | Use company-approved providers and request the owning team's review for changes to payment behavior. |
+| Delivery | Bring back a branch ready to try. | Prepare the PR. The release owner follows the team's production runbook. |
+
+To capture your project's conventions, give the agent this request.
+
+> Use `setup-mascah-skills` to read our repository instructions and CI, then record how we verify changes, where review evidence goes, and who owns release.
+
+Setup reuses your existing workflow guide or writes `docs/agents/workflow.md`
+and links it from your agent instructions. Link to the maintained policy or
+runbook when one exists. In a shared repository, scope differences to the
+service or directory they apply to. The team can review and update this Markdown
+alongside the code as its tools and practices change.
 
 ## Install
 
@@ -54,9 +91,11 @@ For example in Claude Code, `/mascah-skills:shaping`; in Hermes,
 `skill_view("mascah-skills:shaping")`. In Codex, select the installed skill or
 request it by name. No global hook runs this entire workflow.
 
+The specialist skills below are also directly callable.
+
 | Skill | Use |
 | --- | --- |
-| `setup-mascah-skills` | Optionally record paths, tracker and execution preferences |
+| `setup-mascah-skills` | Record project conventions, team responsibilities, checks and release rules |
 | `shaping` | Clarify intent, alternatives and acceptance |
 | `domain-modeling` | Resolve terminology and consequential decisions |
 | `to-spec` | Save agreed intent locally |
@@ -129,7 +168,7 @@ Configuration lives in `.github/release-please-config.json`; package/updater pat
 still resolve from the repository root. Review that PR
 before releasing. This implementation does not publish or tag a release.
 
-The personal suite version baseline is 0.1.0. For this reset, `last-release-sha`
+The suite version baseline is 0.1.0. For this reset, `last-release-sha`
 in the Release Please config anchors commit collection at the last integrated suite revision. Remove that
 temporary field after the first successful new release PR is merged, restoring
 automatic release-boundary discovery. Old remote tags/releases are not removed by
