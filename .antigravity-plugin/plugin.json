@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "mascah-skills",
   "displayName": "mascah-skills",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Engineering skills for solo developers and teams, adaptable to each project's tools, reviews and release workflow.",
   "suggestedPrompts": [
     "Shape this idea into a useful change.",
