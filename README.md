@@ -24,6 +24,12 @@ codex plugin marketplace add mascah/skills
 codex plugin add mascah-skills@mascah
 ```
 
+Antigravity:
+
+```sh
+agy plugin install https://github.com/mascah/skills
+```
+
 A single skill, for any agent the [skills CLI](https://github.com/vercel-labs/skills) supports:
 
 ```sh

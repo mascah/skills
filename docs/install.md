@@ -1,5 +1,5 @@
 ---
-description: Install the full mascah-skills plugin in Claude Code, Codex or Hermes, or copy single skills into a project.
+description: Install the full mascah-skills plugin in Claude Code, Codex, Antigravity or Hermes, or copy single skills into a project.
 ---
 
 # Install
@@ -9,7 +9,7 @@ Choose between the full plugin and single skills.
 | | Full plugin | Single skills |
 | --- | --- | --- |
 | What you get | All 21 skills | Only the folders you pick, each with its own references |
-| Skill names | Prefixed, for example `mascah-skills:build` | Plain, for example `build` |
+| Skill names | Prefixed where the harness namespaces plugins (for example `mascah-skills:build`) | Plain, for example `build` |
 | Where it lives | Your harness's plugin cache | `.agents/skills/<name>/` in your project, plus `skills-lock.json` |
 | Updates | With each released version | `npx skills update` |
 
@@ -85,6 +85,26 @@ codex plugin marketplace upgrade mascah
 codex plugin add mascah-skills@mascah
 ```
 
+## Antigravity
+
+Install directly from this repository:
+
+```sh
+agy plugin install https://github.com/mascah/skills
+```
+
+This writes to `~/.gemini/config/plugins/mascah-skills/` and makes the plugin available in both the Antigravity CLI (`agy`) and the Antigravity App without changing your project. In an open `agy` session, run `/skills reload` (or start a new session) to load the skills.
+
+Antigravity exposes plugin skills by their plain names (such as `/build` or `/review`). If a skill name overlaps a built-in command such as `/plan`, ask for the result in words ("plan how to deliver this change").
+
+**Update** by re-running the install command, which replaces the installed copy. **Disable** or **remove** the plugin with `agy plugin`:
+
+```sh
+agy plugin install https://github.com/mascah/skills
+agy plugin disable mascah-skills
+agy plugin uninstall mascah-skills
+```
+
 ## Single skills for any agent
 
 The [skills CLI](https://github.com/vercel-labs/skills) copies individual skill folders into your project. List what's available, then pick:
@@ -114,3 +134,5 @@ Load a skill with `skill_view("mascah-skills:shaping")`. Update with `git pull` 
 !!! note "How these steps were checked"
 
     On 2026-12-06, the Claude Code (2.1.337) and Codex (0.172.0) steps ran in throwaway home directories. Both installed version 0.3.0 with all 21 skills. The skills CLI (1.10.1) installed `build` into a temporary project, where it passed standalone validation. The Hermes steps were checked against [Hermes's plugin documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins) and the repository's registration check only.
+
+    On 2026-12-08, the Antigravity (`agy` 1.5.26) steps ran against the local package in a throwaway home directory: `agy plugin validate` passed with 0 errors (1 expected multi-tool warning on the repository's contributor `AGENTS.md`), and `agy plugin install` installed version 0.3.0 with all 21 skills and replaced it cleanly on reinstall.
