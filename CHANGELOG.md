@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/mascah/skills/compare/v0.3.0...v0.4.0) (2026-12-08)
+
+
+### Features
+
+* **plugin:** add native Antigravity plugin support ([#11](https://github.com/mascah/skills/issues/11)) ([6e74bd3](https://github.com/mascah/skills/commit/6e74bd35c5237aff40e38c8b199be4a86ac8e16a))
+
+
+### Bug Fixes
+
+* **release:** keep the Hermes manifest description on one line ([#8](https://github.com/mascah/skills/issues/8)) ([4e08a5c](https://github.com/mascah/skills/commit/4e08a5cd732cdfdc0223dcfa6e49261331956b2e))
+
 ## [0.3.0](https://github.com/mascah/skills/compare/v0.2.0...v0.3.0) (2026-12-06)
 
 
