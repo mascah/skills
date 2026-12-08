@@ -9,8 +9,8 @@ a team repository, with or without a tracker, and without upstream plugins.
 
 ## Decision
 
-- The plugin is named `mascah-skills` in every supported harness: Claude Code,
-  Codex and Hermes. The marketplace is named `mascah`. Claude Code's marketplace
+- The plugin is named `mascah-skills` in every supported harness: Antigravity,
+  Claude Code, Codex and Hermes. The marketplace is named `mascah`. Claude Code's marketplace
   lives in [mascah/claude-plugins](https://github.com/mascah/claude-plugins);
   this repository keeps the Codex marketplace file.
 - Skills are plain Markdown instructions. The suite adds no replacement CLI,

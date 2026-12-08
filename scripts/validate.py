@@ -144,8 +144,10 @@ def validate(root, standalone=False):
         # Release Please re-serializes this file and folds lines over 80 columns.
         if any(len(line) > 80 for line in hermes.splitlines()):
             fail("plugin.yaml: keep each line within 80 columns")
-        manifests = [load(".claude-plugin/plugin.json"), load(".codex-plugin/plugin.json"),
-                     scalars(hermes)]
+        antigravity = load(".antigravity-plugin/plugin.json")
+        claude = load(".claude-plugin/plugin.json")
+        codex = load(".codex-plugin/plugin.json")
+        manifests = [antigravity, claude, codex, scalars(hermes)]
         for manifest in manifests:
             if not isinstance(manifest, dict):
                 raise ValueError("plugin manifest must be an object")
@@ -153,7 +155,7 @@ def validate(root, standalone=False):
                 fail("plugin identity must be mascah-skills")
             if manifest.get("version") != version:
                 fail("plugin version differs from version.txt")
-        if manifests[1].get("skills") != "./skills/":
+        if codex.get("skills") != "./skills/":
             fail("Codex skills discovery must use ./skills/")
         # Claude Code's marketplace lives in mascah/claude-plugins; this repo keeps Codex's.
         file = ".agents/plugins/marketplace.json"
@@ -172,7 +174,12 @@ def validate(root, standalone=False):
         if load(".github/.release-please-manifest.json").get(".") != version:
             fail("release manifest version differs from version.txt")
         extras = load(".github/release-please-config.json")["packages"]["."]["extra-files"]
-        version_targets = {".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "plugin.yaml"}
+        version_targets = {
+            ".antigravity-plugin/plugin.json",
+            ".claude-plugin/plugin.json",
+            ".codex-plugin/plugin.json",
+            "plugin.yaml",
+        }
         seen_targets = set()
         for entry in extras:
             target = entry if isinstance(entry, str) else entry["path"]

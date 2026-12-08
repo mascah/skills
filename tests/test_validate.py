@@ -70,6 +70,11 @@ class DistributionValidation(unittest.TestCase):
                        lambda d: d.update(version="9.0.0"))
         self.assert_rejected("version")
 
+    def test_antigravity_version_drift_rejected(self):
+        self.edit_json(".antigravity-plugin/plugin.json",
+                       lambda d: d.update(version="9.0.0"))
+        self.assert_rejected("version")
+
     def test_marketplace_identity_drift_rejected(self):
         self.edit_json(".agents/plugins/marketplace.json",
                        lambda d: d["plugins"][0].update(name="grove"))

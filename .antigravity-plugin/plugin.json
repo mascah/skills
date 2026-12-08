@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mascah-skills",
+  "displayName": "mascah-skills",
+  "version": "0.3.0",
+  "description": "Engineering skills for solo developers and teams, adaptable to each project's tools, reviews and release workflow.",
+  "suggestedPrompts": [
+    "Shape this idea into a useful change.",
+    "Implement the selected request or local specification.",
+    "Review this pull request before shipping."
+  ],
+  "author": {
+    "name": "Mike Ascah",
+    "url": "https://github.com/mascah"
+  },
+  "homepage": "https://mascah.github.io/skills/",
+  "repository": "https://github.com/mascah/skills",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "planning",
+    "workflow",
+    "skills"
+  ]
+}

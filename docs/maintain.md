@@ -33,7 +33,7 @@ Structural checks don't prove agent behavior. When skill instructions change, ru
 
 ## Release
 
-Release Please opens a release PR after changes reach `main`. Its simple release updates `.github/version.txt`, `.github/.release-please-manifest.json` and the Claude, Codex and Hermes version fields. Configuration lives in `.github/release-please-config.json`. Review the PR before merging; merging it tags the release.
+Release Please opens a release PR after changes reach `main`. Its simple release updates `.github/version.txt`, `.github/.release-please-manifest.json` and the Antigravity, Claude, Codex and Hermes version fields. Configuration lives in `.github/release-please-config.json`. Review the PR before merging; merging it tags the release.
 
 The version matters to installers. Claude Code and Codex cache the plugin by version, so users receive changes only after a release. Release Please rewrites `plugin.yaml` and folds lines longer than 80 columns, so validation rejects longer lines before that can happen.
 
