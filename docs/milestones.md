@@ -1,5 +1,5 @@
 ---
-description: Who owns a milestone you hand to an agent, when you'll be interrupted, how independent review works, when Graft helps and what happens when a required reviewer is unavailable.
+description: Who owns a milestone you hand to an agent, when you'll be interrupted, how independent review works and what happens when a required reviewer is unavailable.
 ---
 
 # Hand over a milestone
@@ -36,21 +36,11 @@ For a panel, the owner pins the snapshot and gives every reviewer the same self-
 
 Your project decides which providers may see its material and when a review must be independent. Setup records that. A personal preference might read:
 
-> For substantial spec reviews use fresh Codex and Antigravity sessions through Graft. For routine diffs use the current harness.
+> For substantial spec reviews use fresh sessions across distinct harnesses. For routine diffs use the current harness.
 
 A team preference might read:
 
 > External providers are disabled for this repo. The release owner must approve production.
-
-## When Graft is useful
-
-[Graft](https://github.com/mascah/graft) runs reviewers in other harnesses with fresh context and read-only access, and supervises those processes. Use it when your project wants reviewers from a harness the current agent can't start natively. If a native tool supports the harness, fresh context and access you need, use that instead. Graft is optional and only applies where your project permits it.
-
-```sh
-graft roles                                          # check reviewers map to distinct harnesses
-graft ask ROLE --access read --name UNIQUE_NAME < brief.md
-graft wait UNIQUE_NAME                               # collect a turn that is still running
-```
 
 ## When a required reviewer is unavailable
 
